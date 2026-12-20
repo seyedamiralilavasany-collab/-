@@ -227,7 +227,6 @@ function startExam(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function selectOption(qi,oi){
-  if(userAnswers[qi]!==-1)return;
   userAnswers[qi]=oi;
   const opts=document.querySelectorAll('.option[data-q="'+qi+'"]');
   opts.forEach(function(el){el.classList.remove('selected');});
