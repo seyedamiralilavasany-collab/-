@@ -91,92 +91,66 @@ body{min-height:100vh;background:linear-gradient(135deg,#1e3c72 0%,#2a5298 35%,#
   <button class="exam-submit-btn" onclick="submitExam()" id="submitBtn">✅ تصحیح آزمون</button>
   <div class="exam-result" id="examResult"></div>
 </div>
-
 <script>
 const lessons=[
-{id:1,title:"درس اول: زنگ علوم",subtitle:"مشاهده، فرضیه‌سازی و روش علمی",color:"linear-gradient(135deg,#ff7043,#ffb74d)",points:[
+{id:1,title:"درس اول: زنگ علوم",subtitle:"مشاهده و روش علمی",color:"linear-gradient(135deg,#ff7043,#ffb74d)",points:[
 {level:"star",text:"علم از <strong>مشاهده</strong> و <strong>پرسشگری</strong> شروع می‌شود."},
 {level:"star",text:"روش علمی: مشاهده ← پرسش ← فرضیه‌سازی ← آزمایش ← نتیجه‌گیری."},
 {level:"note",text:"<strong>فرضیه</strong> حدس و گمانه‌زنی است که باید آزمایش شود."},
 {level:"note",text:"در آزمایش فقط <strong>یک متغیر</strong> را تغییر می‌دهیم."},
-{level:"detail",text:"هر آزمایش باید <strong>تکرار</strong> شود."},
-{level:"detail",text:"<strong>یادداشت‌برداری</strong> دقیق از مراحل آزمایش مهم است."},
-{level:"note",text:"ثبت <strong>پیش‌بینی</strong> قبل از آزمایش به درک بهتر نتایج کمک می‌کند."}]},
-{id:2,title:"درس دوم: اندازه‌گیری",subtitle:"واحدها، ابزارها و دقت اندازه‌گیری",color:"linear-gradient(135deg,#ec407a,#ff80ab)",points:[
+{level:"detail",text:"هر آزمایش باید <strong>تکرار</strong> شود."}]},
+{id:2,title:"درس دوم: اندازه‌گیری",subtitle:"واحدها و ابزارها",color:"linear-gradient(135deg,#ec407a,#ff80ab)",points:[
 {level:"star",text:"<strong>طول</strong> با متر، <strong>جرم</strong> با ترازو، <strong>حجم</strong> با استوانه مدرج."},
 {level:"star",text:"واحد اصلی: طول <strong>متر</strong>، جرم <strong>کیلوگرم</strong>، حجم <strong>لیتر</strong>."},
 {level:"note",text:"<strong>دقت</strong> اندازه‌گیری به کوچک‌ترین تقسیم‌بندی ابزار بستگی دارد."},
-{level:"note",text:"چگالی = جرم ÷ حجم (d = m/v) و واحد آن g/cm³ است."},
-{level:"detail",text:"چشم باید در <strong>امتداد</strong> سطح مایع باشد تا خطای دید رخ ندهد."},
-{level:"detail",text:"<strong>زمان</strong> با ساعت و <strong>دما</strong> با دماسنج اندازه‌گیری می‌شود."},
-{level:"note",text:"خطای اندازه‌گیری همیشه وجود دارد؛ پس چند بار اندازه‌گیری و میانگین بگیریم."}]},
-{id:3,title:"درس سوم: کارخانه‌ی مواد",subtitle:"اتم‌ها، مولکول‌ها و تغییرات مواد",color:"linear-gradient(135deg,#ab47bc,#e879f9)",points:[
+{level:"note",text:"چگالی = جرم ÷ حجم (d = m/v)."},
+{level:"detail",text:"چشم باید در <strong>امتداد</strong> سطح مایع باشد."}]},
+{id:3,title:"درس سوم: کارخانه‌ی مواد",subtitle:"اتم، مولکول و تغییرات",color:"linear-gradient(135deg,#ab47bc,#e879f9)",points:[
 {level:"star",text:"همه‌ی مواد از ذرات ریزی به نام <strong>اتم</strong> ساخته شده‌اند."},
 {level:"star",text:"اتم‌ها با هم پیوند می‌خورند و <strong>مولکول</strong> می‌سازند."},
 {level:"note",text:"مواد به دو دسته‌ی <strong>خالص</strong> و <strong>مخلوط</strong> تقسیم می‌شوند."},
 {level:"note",text:"<strong>عنصر</strong> از یک نوع اتم (مثل آهن) و <strong>ترکیب</strong> از چند نوع اتم (مثل آب)."},
-{level:"star",text:"در <strong>تغییر شیمیایی</strong> ماده‌ی جدید تولید می‌شود، در تغییر فیزیکی فقط شکل عوض می‌شود."},
-{level:"detail",text:"<strong>مخلوط همگن</strong> اجزای یکسان (محلول) و <strong>ناهمگن</strong> اجزای متفاوت دارد."},
-{level:"detail",text:"<strong>تبخیر</strong> و <strong>انجماد</strong> تغییر فیزیکی هستند."}]},
-{id:4,title:"درس چهارم: سفر به اعماق زمین",subtitle:"لایه‌های زمین و سنگ‌ها",color:"linear-gradient(135deg,#5c6bc0,#9575ff)",points:[
+{level:"star",text:"در <strong>تغییر شیمیایی</strong> ماده‌ی جدید تولید می‌شود."}]},
+{id:4,title:"درس چهارم: سفر به اعماق زمین",subtitle:"لایه‌ها و سنگ‌ها",color:"linear-gradient(135deg,#5c6bc0,#9575ff)",points:[
 {level:"star",text:"زمین سه لایه دارد: <strong>پوسته</strong>، <strong>گوشته</strong> و <strong>هسته</strong>."},
-{level:"note",text:"پوسته نازک‌ترین و هسته ضخیم‌ترین و داغ‌ترین لایه است."},
+{level:"note",text:"پوسته نازک‌ترین و هسته ضخیم‌ترین لایه است."},
 {level:"star",text:"سنگ‌ها سه دسته‌اند: <strong>آذرین</strong>، <strong>رسوبی</strong> و <strong>دگرگونی</strong>."},
 {level:"note",text:"سنگ <strong>آذرین</strong> از سرد شدن ماگما (مثل گرانیت)."},
-{level:"note",text:"سنگ <strong>رسوبی</strong> لایه‌لایه از ته‌نشست رسوبات (مثل ماسه‌سنگ)."},
-{level:"note",text:"سنگ <strong>دگرگونی</strong> بر اثر گرما و فشار (مثل مرمر)."},
-{level:"detail",text:"هسته دو بخش <strong>درونی</strong> (جامد) و <strong>بیرونی</strong> (مذاب) دارد."},
-{level:"detail",text:"<strong>ماگما</strong> داخل زمین و <strong>گدازه</strong> در سطح زمین است."}]},
-{id:5,title:"درس پنجم: زمین پویا",subtitle:"زلزله، آتشفشان و حرکات زمین",color:"linear-gradient(135deg,#26a69a,#4dd0b0)",points:[
-{level:"star",text:"<strong>زلزله</strong> بر اثر آزاد شدن انرژی ناگهانی در پوسته‌ی زمین رخ می‌دهد."},
+{level:"note",text:"سنگ <strong>رسوبی</strong> لایه‌لایه (مثل ماسه‌سنگ)."}]},
+{id:5,title:"درس پنجم: زمین پویا",subtitle:"زلزله و آتشفشان",color:"linear-gradient(135deg,#26a69a,#4dd0b0)",points:[
+{level:"star",text:"<strong>زلزله</strong> بر اثر آزاد شدن انرژی ناگهانی در پوسته رخ می‌دهد."},
 {level:"star",text:"محل شروع <strong>کانون</strong> و نقطه‌ی بالای آن <strong>کانون سطحی</strong> است."},
 {level:"note",text:"شدت زلزله با <strong>ریشتر</strong> اندازه‌گیری می‌شود."},
 {level:"note",text:"<strong>آتشفشان</strong> وقتی رخ می‌دهد که ماگما به سطح راه پیدا کند."},
-{level:"star",text:"حرکت <strong>ورقه‌های زمین</strong> باعث زلزله، آتشفشان و کوه‌ها می‌شود."},
-{level:"detail",text:"دستگاه ثبت امواج زلزله <strong>زلزله‌نگار</strong> است."},
-{level:"detail",text:"برای ایمنی زیر <strong>میز محکم</strong> پناه بگیریم و از پنجره دور شویم."},
-{level:"detail",text:"زلزله‌های <strong>کم‌عمق</strong> خسارت بیشتری دارند."}]},
-{id:6,title:"درس ششم: ورزش و نیرو (۱)",subtitle:"نیرو، اصطکاک و حرکت",color:"linear-gradient(135deg,#26c6da,#67e8f9)",points:[
+{level:"star",text:"حرکت <strong>ورقه‌های زمین</strong> باعث زلزله و کوه‌ها می‌شود."}]},
+{id:6,title:"درس ششم: ورزش و نیرو ۱",subtitle:"نیرو و اصطکاک",color:"linear-gradient(135deg,#26c6da,#67e8f9)",points:[
 {level:"star",text:"<strong>نیرو</strong> با <strong>دینامومتر</strong> اندازه‌گیری می‌شود."},
 {level:"star",text:"واحد نیرو <strong>نیوتون</strong> (N) است."},
-{level:"note",text:"<strong>نیروی اصطکاک</strong> خلاف جهت حرکت است و حرکت را کند می‌کند."},
+{level:"note",text:"<strong>نیروی اصطکاک</strong> خلاف جهت حرکت است."},
 {level:"note",text:"سطح <strong>زبرتر</strong> = اصطکاک بیشتر."},
-{level:"note",text:"نیروی <strong>گرانش</strong> اجسام را به سمت پایین می‌کشد."},
-{level:"detail",text:"نیروها می‌توانند <strong>هم‌جهت</strong> (جمع) یا <strong>مخالف‌جهت</strong> (تفریق) باشند."},
-{level:"detail",text:"برای کاهش اصطکاک از <strong>روغن و گریس</strong> استفاده می‌شود."},
-{level:"detail",text:"نیرو کمیت <strong>برداری</strong> است (اندازه + جهت)."}]},
-{id:7,title:"درس هفتم: ورزش و نیرو (۲)",subtitle:"انواع نیروها و کاربرد آن‌ها",color:"linear-gradient(135deg,#66bb6a,#a5d86e)",points:[
-{level:"star",text:"نیروی <strong>الکتریکی</strong> بین بارهای الکتریکی (جاذبه یا دافعه)."},
-{level:"star",text:"نیروی <strong>مغناطیسی</strong> بین آهنرباها؛ قطب‌های هم‌نام دفع می‌شوند."},
-{level:"note",text:"نیروی <strong>کشسانی</strong> در فنر و کش ایجاد می‌شود."},
+{level:"note",text:"نیروی <strong>گرانش</strong> اجسام را به پایین می‌کشد."}]},
+{id:7,title:"درس هفتم: ورزش و نیرو ۲",subtitle:"انواع نیروها",color:"linear-gradient(135deg,#66bb6a,#a5d86e)",points:[
+{level:"star",text:"نیروی <strong>الکتریکی</strong> بین بارهای الکتریکی."},
+{level:"star",text:"نیروی <strong>مغناطیسی</strong> بین آهنرباها."},
+{level:"note",text:"نیروی <strong>کشسانی</strong> در فنر و کش."},
 {level:"note",text:"نیروی <strong>شناوری</strong> اجسام را در مایعات بالا می‌برد."},
-{level:"star",text:"نیروهای <strong>متوازن</strong> = جسم ساکن یا با سرعت ثابت."},
-{level:"detail",text:"بارهای <strong>هم‌نام</strong> دفع و <strong>ناهم‌نام</strong> جذب می‌کنند."},
-{level:"detail",text:"آهنربا دو قطب <strong>N</strong> و <strong>S</strong> دارد که جدا نمی‌شوند."},
-{level:"detail",text:"نیروی شناوری به <strong>چگالی مایع</strong> و <strong>حجم جسم</strong> بستگی دارد."}]},
-{id:8,title:"درس هشتم: طراحی کنیم و بسازیم",subtitle:"مراحل طراحی، ساخت و ارزیابی",color:"linear-gradient(135deg,#ffa726,#ffcc80)",points:[
-{level:"star",text:"ابتدا باید <strong>نیاز</strong> و <strong>مشکل</strong> را دقیق شناسایی کنیم."},
-{level:"star",text:"مراحل طراحی: <strong>شناسایی مشکل ← ایده‌پردازی ← انتخاب ایده ← ساخت نمونه ← آزمایش ← بهبود</strong>."},
-{level:"note",text:"در طراحی به <strong>هزینه</strong>، <strong>زمان</strong> و <strong>مواد در دسترس</strong> توجه کنیم."},
-{level:"note",text:"<strong>نمونه‌ی اولیه</strong> (ماکت) قبل از ساخت نهایی ساخته می‌شود."},
-{level:"star",text:"پس از ساخت، محصول را <strong>آزمایش</strong> و <strong>ارزیابی</strong> کنیم."},
-{level:"detail",text:"کار گروهی و <strong>مشورت</strong> به پیدا کردن ایده‌های بهتر کمک می‌کند."},
-{level:"detail",text:"به <strong>محیط زیست</strong> و مواد بازیافتی توجه کنیم."},
-{level:"detail",text:"<strong>نقشه‌کشی</strong> قبل از ساخت، خطا را کاهش می‌دهد."}]},
-{id:9,title:"درس نهم: سفر به انرژی",subtitle:"انواع انرژی، تبدیل و منابع آن",color:"linear-gradient(135deg,#ffd54f,#ffb74d)",points:[
+{level:"star",text:"نیروهای <strong>متوازن</strong> = جسم ساکن."}]},
+{id:8,title:"درس هشتم: طراحی کنیم و بسازیم",subtitle:"مراحل طراحی",color:"linear-gradient(135deg,#ffa726,#ffcc80)",points:[
+{level:"star",text:"ابتدا <strong>نیاز</strong> و <strong>مشکل</strong> را شناسایی کنیم."},
+{level:"star",text:"مراحل: شناسایی مشکل ← ایده‌پردازی ← ساخت نمونه ← آزمایش ← بهبود."},
+{level:"note",text:"در طراحی به <strong>هزینه</strong> و <strong>زمان</strong> توجه کنیم."},
+{level:"note",text:"<strong>نمونه‌ی اولیه</strong> قبل از ساخت نهایی ساخته می‌شود."},
+{level:"star",text:"پس از ساخت، محصول را <strong>آزمایش</strong> کنیم."}]},
+{id:9,title:"درس نهم: سفر به انرژی",subtitle:"انواع انرژی",color:"linear-gradient(135deg,#ffd54f,#ffb74d)",points:[
 {level:"star",text:"<strong>انرژی</strong> توانایی انجام کار است و واحد آن <strong>ژول</strong> است."},
-{level:"star",text:"انرژی <strong>حرکتی</strong> (جنبشی) به حرکت و <strong>ذخیره‌ای</strong> (پتانسیل) به موقعیت بستگی دارد."},
+{level:"star",text:"انرژی <strong>حرکتی</strong> به حرکت و <strong>ذخیره‌ای</strong> به موقعیت بستگی دارد."},
 {level:"note",text:"انرژی از شکلی به شکل دیگر <strong>تبدیل</strong> می‌شود."},
-{level:"star",text:"انرژی <strong>هیچ‌گاه از بین نمی‌رود</strong> و فقط تبدیل می‌شود (قانون پایستگی انرژی)."},
-{level:"note",text:"منابع <strong>تجدیدپذیر</strong>: خورشید، باد | <strong>تجدیدناپذیر</strong>: نفت، زغال."},
-{level:"detail",text:"در <strong>سفر انرژی</strong>، انرژی از شکلی به شکل دیگر منتقل می‌شود."},
-{level:"detail",text:"انرژی <strong>شیمیایی</strong> در غذا و سوخت ذخیره شده است."},
-{level:"detail",text:"انرژی <strong>الکتریکی</strong> در باتری و پریز وجود دارد."}]}
+{level:"star",text:"انرژی <strong>هیچ‌گاه از بین نمی‌رود</strong> (قانون پایستگی انرژی)."},
+{level:"note",text:"منابع <strong>تجدیدپذیر</strong>: خورشید، باد | <strong>تجدیدناپذیر</strong>: نفت، زغال."}]}
 ];
-
 const examQuestions=[
 {q:"علم از چه چیزی شروع می‌شود؟",options:["فرضیه‌سازی","مشاهده و پرسشگری","نتیجه‌گیری","آزمایش"],answer:1},
-{q:"کدام مرحله در روش علمی بعد از فرضیه‌سازی می‌آید؟",options:["مشاهده","پرسش","آزمایش","نتیجه‌گیری"],answer:2},
+{q:"کدام مرحله بعد از فرضیه‌سازی می‌آید؟",options:["مشاهده","پرسش","آزمایش","نتیجه‌گیری"],answer:2},
 {q:"واحد اصلی جرم کدام است؟",options:["متر","لیتر","کیلوگرم","ژول"],answer:2},
 {q:"چگالی چگونه محاسبه می‌شود؟",options:["جرم × حجم","جرم ÷ حجم","حجم ÷ جرم","جرم + حجم"],answer:1},
 {q:"همه‌ی مواد از چه ذراتی ساخته شده‌اند؟",options:["مولکول","اتم","سلول","بافت"],answer:1},
@@ -188,24 +162,23 @@ const examQuestions=[
 {q:"واحد نیرو کدام است؟",options:["ژول","نیوتون","وات","متر"],answer:1},
 {q:"نیروی اصطکاک در چه جهتی عمل می‌کند؟",options:["هم‌جهت حرکت","خلاف جهت حرکت","به سمت بالا","به سمت پایین"],answer:1},
 {q:"کدام نیرو اجسام را در مایعات بالا می‌برد؟",options:["گرانش","اصطکاک","شناوری","کشسانی"],answer:2},
-{q:"اولین مرحله در طراحی و ساخت چیست؟",options:["ساخت نمونه","شناسایی مشکل","آزمایش","ارزیابی"],answer:1},
+{q:"اولین مرحله در طراحی چیست؟",options:["ساخت نمونه","شناسایی مشکل","آزمایش","ارزیابی"],answer:1},
 {q:"واحد انرژی کدام است؟",options:["نیوتون","ژول","کیلوگرم","متر"],answer:1}
 ];
-
-let userAnswers=new Array(examQuestions.length).fill(-1);
-
+let userAnswers=[];
 function buildCards(){
   const grid=document.getElementById('lessonsGrid');
+  if(!grid)return;
   grid.innerHTML='';
-  lessons.forEach(function(lesson){
+  for(let i=0;i<lessons.length;i++){
+    const lesson=lessons[i];
     const card=document.createElement('div');
     card.className='lesson-card lesson-'+lesson.id;
     card.innerHTML='<div class="lesson-number">'+lesson.id+'</div><div><div class="lesson-title">'+lesson.title+'</div><div class="lesson-badge">مشاهده نکات ←</div></div>';
     card.addEventListener('click',function(){showLesson(lesson.id);});
     grid.appendChild(card);
-  });
+  }
 }
-
 function showLesson(id){
   const lesson=lessons.find(function(l){return l.id===id;});
   if(!lesson)return;
@@ -230,7 +203,6 @@ function showLesson(id){
   });
   window.scrollTo({top:0,behavior:'smooth'});
 }
-
 function startExam(){
   document.getElementById('home').style.display='none';
   document.getElementById('detail').style.display='none';
@@ -250,15 +222,44 @@ function startExam(){
   });
   const result=document.getElementById('examResult');
   result.className='exam-result';
-  result.style.display='none';
   result.textContent='';
   document.getElementById('submitBtn').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
 }
-
 function selectOption(qi,oi){
   if(userAnswers[qi]!==-1)return;
   userAnswers[qi]=oi;
   const opts=document.querySelectorAll('.option[data-q="'+qi+'"]');
   opts.forEach(function(el){el.classList.remove('selected');});
-  opt
+  opts[oi].classList.add('selected');
+}
+function submitExam(){
+  let correct=0;
+  examQuestions.forEach(function(q,qi){
+    const opts=document.querySelectorAll('.option[data-q="'+qi+'"]');
+    opts.forEach(function(el){el.style.pointerEvents='none';});
+    if(userAnswers[qi]===q.answer){correct++;opts[q.answer].classList.add('correct');}
+    else if(userAnswers[qi]!==-1){opts[userAnswers[qi]].classList.add('wrong');opts[q.answer].classList.add('correct');}
+    else{opts[q.answer].classList.add('correct');}
+  });
+  const result=document.getElementById('examResult');
+  const percent=Math.round((correct/examQuestions.length)*100);
+  let message='',className='exam-result show ';
+  if(percent>=80){className+='excellent';message='🏆 عالی! نمره‌ی تو: '+correct+' از '+examQuestions.length+' ('+percent+'%)';}
+  else if(percent>=50){className+='good';message='👍 خوب بود! نمره‌ی تو: '+correct+' از '+examQuestions.length+' ('+percent+'%)';}
+  else{className+='weak';message='📚 نمره‌ی تو: '+correct+' از '+examQuestions.length+' ('+percent+'%) - بهتره درس‌ها رو دوباره بخونی!';}
+  result.className=className;
+  result.innerHTML=message;
+  document.getElementById('submitBtn').style.display='none';
+  result.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function goHome(){
+  document.getElementById('detail').style.display='none';
+  document.getElementById('exam').style.display='none';
+  document.getElementById('home').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+buildCards();
+</script>
+</body>
+</html>
